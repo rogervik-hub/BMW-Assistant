@@ -1,0 +1,2221 @@
+/*
+ * BMW Assistant — оформление интерфейса
+ * В первой части описаны базовые элементы и расположение.
+ * Секция Carbon / Redline ниже уточняет финальный вид.
+ * CSS применяется сверху вниз: более позднее правило той же специфичности побеждает.
+ * Для основных цветов меняй переменные :root; для деталей — нужный селектор темы.
+ */
+
+/* 01. ЦВЕТОВАЯ ПАЛИТРА — изменяй переменные здесь. */
+:root {
+    --bg: #0b0c0e;
+    --sidebar: #0e1013;
+    --card: #14161a;
+    --line: #292c32;
+    --muted: #a2a4ac;
+    --text: #f4f4f5;
+    --accent: #ed3945;
+    --green: #62d5a5;
+    --orange: #f3b967;
+    --red: #ff6671;
+}
+
+/* 02. БАЗОВЫЕ НАСТРОЙКИ — шрифт, фон, размеры и клавиатурный фокус. */
+* {
+    box-sizing: border-box;
+}
+
+/* Главный фон и системный шрифт. */
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+button,input,select,textarea {
+    font: inherit;
+}
+
+button,select {
+    cursor: pointer;
+}
+
+button {
+    color: inherit;
+    border: 0;
+    background: none;
+}
+
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+    outline: 2px solid #73a9ff;
+    outline-offset: 3px;
+}
+
+button:hover {
+    filter: brightness(1.13);
+}
+
+/* 03. КАРКАС САЙТА — боковая панель и рабочая область. */
+.shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 248px minmax(0,1fr);
+}
+
+aside {
+    background: var(--sidebar);
+    border-right: 1px solid var(--line);
+    padding: 31px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+/* Фирменный знак и название проекта. */
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(140deg,#75aaff,#1b55ac);
+    box-shadow: 0 5px 18px #2168dd35;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    padding-right: 3px;
+}
+
+.brand strong {
+    font-size: 19px;
+    letter-spacing: -.5px;
+    display: block;
+    line-height: 1.2;
+}
+
+.brand small {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+/* Навигационное меню: обычное, активное и наведённое состояние. */
+.nav-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #71849e;
+    margin: 0 0 10px 12px;
+}
+
+.nav {
+    display: grid;
+    gap: 7px;
+}
+
+.nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 9px;
+    color: #a9b8cc;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 550;
+    width: 100%;
+}
+
+.nav button.active {
+    background: #1a3154;
+    color: #8bb8ff;
+    box-shadow: inset 3px 0 #4389ff;
+}
+
+.nav button:hover {
+    background: #192639;
+}
+
+.icon {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+
+aside .bottom {
+    margin-top: auto;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #21344f;
+    color: #a2c5ff;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* 04. ШАПКА И СЕТКА — размещение карточек. */
+.main {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px 36px 42px;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 1.7px;
+    color: #8194af;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.top h1 {
+    margin: 3px 0 0;
+    font-size: 30px;
+    letter-spacing: -1px;
+    line-height: 1.25;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.avatar {
+    height: 40px;
+    width: 40px;
+    display: grid;
+    place-items: center;
+    background: #263952;
+    border: 1px solid #38516d;
+    border-radius: 50%;
+    font-weight: 700;
+    color: #b4d1ff;
+}
+
+.profile b {
+    font-size: 14px;
+    display: block;
+}
+
+.profile small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0,1.6fr) minmax(290px,1fr);
+    gap: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.pad {
+    padding: 23px;
+}
+
+/* 05. ГЛАВНАЯ КАРТОЧКА — изображение, модель и параметры автомобиля. */
+.hero {
+    position: relative;
+    min-height: 280px;
+    background: radial-gradient(ellipse at 76% 52%,#243955 0,#152338 46%,#101a29 80%);
+    padding: 26px;
+}
+
+.hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(120deg,transparent 0,transparent 75px,#accdff05 76px,#accdff05 77px);
+    pointer-events: none;
+}
+
+.hero-info {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h2 {
+    font-size: 35px;
+    margin: 10px 0 0;
+    letter-spacing: -1.5px;
+    line-height: 1.07;
+}
+
+.hero .sub {
+    color: #a9bcd6;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.hero .car {
+    position: absolute;
+    width: 62%;
+    height: 180px;
+    right: 5px;
+    bottom: 41px;
+    opacity: .98;
+}
+
+.hero-details {
+    position: absolute;
+    bottom: 24px;
+    left: 26px;
+    right: 26px;
+    display: flex;
+    gap: 26px;
+    justify-content: flex-start;
+    border-top: 1px solid #b4d2ff1c;
+    padding-top: 15px;
+    z-index: 2;
+}
+
+.stat span {
+    display: block;
+    color: #91a3be;
+    font-size: 12px;
+}
+
+.stat strong {
+    font-size: 18px;
+}
+
+/* 06. КНОПКИ — основные, вторичные и текстовые. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9px;
+    padding: 11px 15px;
+    font-weight: 650;
+    font-size: 14px;
+    line-height: 1.4;
+    background: var(--accent);
+    color: #fff;
+    min-height: 42px;
+}
+
+.btn.secondary {
+    background: #1c2b40;
+    border: 1px solid #30435c;
+    color: #d4e3f9;
+}
+
+.btn.ghost {
+    background: transparent;
+    color: #8db9ff;
+    padding: 5px;
+    min-height: auto;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 9px;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.section-head h2,.section-head h3 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: -.35px;
+}
+
+.section-head span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* 07. ПРЕВЬЮ КОНСУЛЬТАНТА — быстрые вопросы. */
+.assistant-preview {
+    background: linear-gradient(146deg,#152944,#111b2a 75%);
+    display: flex;
+    flex-direction: column;
+}
+
+.spark {
+    background: #244a80;
+    border-radius: 11px;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: #9bc2ff;
+}
+
+.assistant-preview h2 {
+    font-size: 22px;
+    margin: 15px 0 7px;
+    line-height: 1.2;
+}
+
+.assistant-preview p {
+    color: #b3c7e1;
+    font-size: 14px;
+    margin: 0 0 17px;
+}
+
+.suggestions {
+    display: grid;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.question {
+    display: flex;
+    text-align: left;
+    gap: 9px;
+    align-items: center;
+    background: #ffffff08;
+    border: 1px solid #ffffff14;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #d9e6fb;
+}
+
+.question:hover {
+    border-color: #5b9aff;
+}
+
+.question .icon {
+    width: 16px;
+    height: 16px;
+    color: #7eaaff;
+}
+
+/* 08. БЫСТРЫЕ ДЕЙСТВИЯ — кнопки под главной карточкой. */
+.quick {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.quick-card {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 17px;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 12px;
+}
+
+.quick-card .tile {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 9px;
+    background: #203651;
+    color: #82b2ff;
+}
+
+.quick-card b {
+    display: block;
+    font-size: 14px;
+}
+
+.quick-card small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 09. ИСТОРИЯ ТО — строки работ, суммы, напоминания. */
+.list {
+    display: grid;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid var(--line);
+    padding: 15px 0;
+}
+
+.row:last-child {
+    border-bottom: 0;
+}
+
+.row-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 37px;
+    height: 37px;
+    border-radius: 9px;
+    background: #1d3343;
+    color: #77d6ad;
+}
+
+.row-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.row b {
+    display: block;
+    font-size: 15px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.row .price {
+    font-weight: 650;
+    text-align: right;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.status {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--green);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.maintenance {
+    display: grid;
+    gap: 15px;
+}
+
+.maint {
+    padding: 14px;
+    background: #172336;
+    border: 1px solid #26364d;
+    border-radius: 9px;
+}
+
+.maint .line {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.bar {
+    height: 5px;
+    border-radius: 4px;
+    background: #26374e;
+    overflow: hidden;
+}
+
+.bar i {
+    height: 100%;
+    display: block;
+    border-radius: 4px;
+    background: var(--orange);
+    width: 77%;
+}
+
+.bar.green i {
+    background: var(--green);
+    width: 38%;
+}
+
+.note {
+    background: #18263a;
+    border: 1px solid #293e5c;
+    border-radius: 11px;
+    color: #b4c8e5;
+    padding: 13px;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.note .icon {
+    width: 18px;
+    height: 18px;
+    color: #80acff;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.view[hidden] {
+    display: none;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.toolbar h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+/* 10. ФОРМЫ — поля ввода и модальные окна. */
+.field,select,textarea {
+    background: #0d1726;
+    border: 1px solid #30415a;
+    border-radius: 9px;
+    color: var(--text);
+    padding: 11px 13px;
+    width: 100%;
+    min-width: 0;
+    outline: none;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    color: #b9c9df;
+    font-size: 14px;
+}
+
+input[type=date] {
+    color-scheme: dark;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 9px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.dialog {
+    border: 1px solid #384b67;
+    border-radius: 15px;
+    background: #121e2f;
+    color: var(--text);
+    padding: 24px;
+    width: min(540px,calc(100vw - 28px));
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.dialog::backdrop {
+    background: #020711b9;
+}
+
+.dialog h2 {
+    margin: 0 0 20px;
+    font-size: 23px;
+}
+
+.dialog form {
+    display: grid;
+    gap: 13px;
+}
+
+/* 11. БАЗА ЗНАНИЙ — карточки статей и фильтры. */
+.articles {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+
+.article {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 21px;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+}
+
+.article h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.article p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.article .tag {
+    align-self: flex-start;
+}
+
+.article .read {
+    margin-top: auto;
+    color: #91bbff;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.chip {
+    border: 1px solid var(--line);
+    background: #142033;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #adbed6;
+}
+
+.chip.on {
+    color: #accbff;
+    background: #213e66;
+    border-color: #4079bd;
+}
+
+/* 12. КОНСУЛЬТАНТ — сообщения и форма отправки. */
+.chat {
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-head {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding: 20px;
+}
+
+.chat-head h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.messages {
+    flex: 1;
+    min-height: 300px;
+    max-height: 510px;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    flex-direction: column;
+}
+
+.bubble {
+    max-width: 86%;
+    padding: 14px 16px;
+    border-radius: 13px;
+    background: #19273b;
+    border: 1px solid #2b405d;
+    color: #e1eaf8;
+    white-space: pre-wrap;
+    font-size: 15px;
+    align-self: flex-start;
+}
+
+.bubble.user {
+    align-self: flex-end;
+    background: #2758a3;
+    border-color: #346cbd;
+    color: white;
+}
+
+.bubble small {
+    display: block;
+    margin-top: 9px;
+    color: #9cbcf1;
+}
+
+.chat-form {
+    display: flex;
+    gap: 9px;
+    padding: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 18px 16px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 36px 10px;
+}
+
+/* 13. УВЕДОМЛЕНИЯ — сообщение после сохранения. */
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    background: #1c4238;
+    color: #bcf3d7;
+    border: 1px solid #35775d;
+    padding: 13px 19px;
+    border-radius: 11px;
+    z-index: 5;
+    box-shadow: 0 10px 40px #0005;
+}
+
+.demo-label {
+    color: #8aa0be;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.pagefoot {
+    margin-top: 26px;
+    color: #71849c;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* 14. АДАПТИВНОСТЬ — базовая сетка для разных размеров экрана. */
+@media(max-width:1100px) {
+    .shell {
+        grid-template-columns: 210px minmax(0,1fr);
+    }
+
+    aside {
+        padding: 25px 13px;
+    }
+
+    .main {
+        padding: 25px 23px;
+    }
+
+    .hero .car {
+        width: 57%;
+    }
+
+    .quick-card {
+        padding: 13px;
+        gap: 8px;
+    }
+
+    .layout {
+        grid-template-columns: minmax(0,1.4fr) minmax(260px,1fr);
+    }
+}
+
+@media(max-width:850px) {
+    .shell {
+        display: block;
+    }
+
+    aside {
+        height: auto;
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        padding: 10px 15px;
+        gap: 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    aside .nav-label,aside .bottom {
+        display: none;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        font-size: 18px;
+    }
+
+    .brand strong {
+        font-size: 16px;
+    }
+
+    .brand small {
+        display: none;
+    }
+
+    .nav {
+        display: flex;
+        overflow: auto;
+        gap: 5px;
+    }
+
+    .nav button {
+        font-size: 13px;
+        padding: 9px;
+        white-space: nowrap;
+        width: auto;
+    }
+
+    .nav button.active {
+        box-shadow: none;
+    }
+
+    .nav .icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .main {
+        padding: 20px 15px;
+    }
+
+    .top {
+        margin-bottom: 20px;
+    }
+
+    .top h1 {
+        font-size: 25px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 275px;
+    }
+
+    .hero .car {
+        width: 63%;
+        bottom: 48px;
+    }
+
+    .quick {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media(max-width:530px) {
+    .profile>div:not(.avatar) {
+        display: none;
+    }
+
+    .hero {
+        padding: 19px;
+        min-height: 275px;
+    }
+
+    .hero h2 {
+        font-size: 29px;
+    }
+
+    .hero .car {
+        width: 85%;
+        right: -8px;
+        bottom: 61px;
+        height: 139px;
+    }
+
+    .hero-details {
+        left: 19px;
+        right: 19px;
+        gap: 20px;
+        bottom: 18px;
+    }
+
+    .stat strong {
+        font-size: 16px;
+    }
+
+    .quick {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .quick-card {
+        padding: 10px 14px;
+    }
+
+    .articles,.grid2 {
+        grid-template-columns: 1fr;
+    }
+
+    .pad {
+        padding: 17px;
+    }
+
+    .row {
+        gap: 9px;
+    }
+
+    .row b {
+        font-size: 14px;
+    }
+
+    .chat-form {
+        padding: 12px;
+    }
+
+    .messages {
+        padding: 15px;
+    }
+
+    .bubble {
+        max-width: 94%;
+    }
+
+    .nav button {
+        padding: 7px 9px;
+    }
+
+    .nav .icon {
+        display: none;
+    }
+
+    .section-head h2 {
+        font-size: 18px;
+    }
+}
+
+/* ========== 15. ТЕМА CARBON / REDLINE — финальное оформление ========== */
+body {
+    background: radial-gradient(ellipse at 75% -10%,#25252c 0,transparent 35%),var(--bg);
+    font-family: Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+    outline-color: #ff6570;
+}
+
+.shell {
+    grid-template-columns: 235px minmax(0,1fr);
+}
+
+aside {
+    padding: 32px 18px;
+    gap: 40px;
+    background: linear-gradient(180deg,#121419,#0c0d0f 85%);
+    border-right-color: #282a30;
+}
+
+.brand {
+    gap: 11px;
+}
+
+.brand strong {
+    font-size: 18px;
+    letter-spacing: -.7px;
+    white-space: nowrap;
+}
+
+.brand-accent,.slash {
+    color: var(--accent);
+}
+
+.brand small {
+    font-size: 10px;
+    letter-spacing: 1.75px;
+    color: #a7a9b0;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: #191c22;
+    border: 1px solid #33363c;
+    border-radius: 6px;
+    box-shadow: none;
+    padding: 0;
+    transform: none;
+}
+
+.brand-icon i {
+    height: 20px;
+    width: 5px;
+    background: #d6dbe2;
+    transform: skew(-22deg);
+}
+
+.brand-icon i:nth-child(2) {
+    background: #636d80;
+}
+
+.brand-icon i:nth-child(3) {
+    background: #f13d49;
+}
+
+.nav-label {
+    color: #777a84;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.nav button {
+    color: #a7abb5;
+    border-radius: 6px;
+    font-size: 15px;
+    min-height: 47px;
+}
+
+.nav button.active {
+    background: linear-gradient(90deg,#50242a,#242026);
+    color: #fff;
+    box-shadow: inset 3px 0 #f04450;
+}
+
+.nav button.active .icon {
+    color: #ff737f;
+}
+
+.nav button:hover {
+    background: #24262c;
+}
+
+aside .bottom {
+    color: #9598a1;
+}
+
+.club-line {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #c6c7ce;
+    font-weight: 800;
+}
+
+.club-mark {
+    color: #f64b57;
+    font-style: italic;
+    letter-spacing: -1px;
+    margin-right: 4px;
+}
+
+.club-quote {
+    font-size: 17px;
+    font-weight: 700;
+    color: #e3e3e8;
+    line-height: 1.35;
+    letter-spacing: -.5px;
+}
+
+.bottom p:last-child {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.tag {
+    background: #24252c;
+    border: 1px solid #383a43;
+    color: #c7c9d1;
+    border-radius: 4px;
+    letter-spacing: .65px;
+    font-size: 11px;
+}
+
+.main {
+    padding: 30px 32px 42px;
+    max-width: 1600px;
+}
+
+.top {
+    margin-bottom: 26px;
+}
+
+.eyebrow {
+    color: #a0a1a9;
+    font-size: 12px;
+    letter-spacing: 1.7px;
+}
+
+.top h1 {
+    font-size: 32px;
+    letter-spacing: -1.3px;
+}
+
+.avatar {
+    border: 1px solid #58353a;
+    background: #292023;
+    color: #ee9ba2;
+    border-radius: 8px;
+}
+
+.profile small {
+    color: #b4b5bd;
+}
+
+.layout {
+    grid-template-columns: minmax(0,1.8fr) minmax(275px,1fr);
+    gap: 16px;
+}
+
+.card {
+    border-radius: 10px;
+    box-shadow: 0 12px 30px #00000018;
+}
+
+.pad {
+    padding: 23px;
+}
+
+.hero-layout {
+    grid-template-columns: minmax(0,2.4fr) minmax(270px,1fr);
+}
+
+.hero {
+    min-height: 356px;
+    padding: 27px;
+    background: #0d0e10;
+    isolation: isolate;
+    border-color: #34343b;
+    overflow: hidden;
+}
+
+.hero:before {
+    z-index: -1;
+    background: linear-gradient(90deg,#0d0e10 0%,#0d0e10dc 25%,#0d0e1030 64%,#0d0e1000 100%),linear-gradient(0deg,#0c0d0ff5 0%,#0c0d0f08 40%,transparent 75%,#0c0d0f28 100%);
+    pointer-events: none;
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 95px;
+    height: 3px;
+    background: #f33c48;
+    box-shadow: 0 0 25px #f33c4870;
+}
+
+/* Фоновое изображение автомобиля; путь относительно папки css. */
+.hero-picture {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: #111 url('../night-drive.webp') center right/cover no-repeat;
+    animation: car-reveal 1.15s ease-out both;
+}
+
+.hero-info {
+    max-width: 65%;
+    z-index: 1;
+}
+
+.hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #e1e1e5;
+    letter-spacing: 2px;
+}
+
+.hero-kicker span {
+    width: 7px;
+    height: 7px;
+    background: #f54a56;
+    box-shadow: 0 0 12px #f54a5680;
+    transform: skew(-15deg);
+}
+
+.hero h2 {
+    font-size: clamp(35px,4.2vw,64px);
+    font-weight: 850;
+    font-style: italic;
+    letter-spacing: -2.8px;
+    line-height: 1.02;
+    margin-top: 16px;
+    text-shadow: 0 2px 15px #000a;
+    overflow-wrap: anywhere;
+}
+
+.hero .sub {
+    color: #c3c4cc;
+    font-size: 14px;
+    letter-spacing: .4px;
+}
+
+.hero-slogan {
+    margin-top: 20px;
+    color: #f7f7f8;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+    text-shadow: 0 2px 4px #000;
+}
+
+.hero-button {
+    margin-top: 16px!important;
+    background: #22242bd6!important;
+    border-color: #464851!important;
+    backdrop-filter: blur(8px);
+}
+
+.hero-details {
+    left: 27px;
+    right: 27px;
+    bottom: 22px;
+    gap: 0;
+    justify-content: space-between;
+    border-top: 1px solid #ffffff30;
+    padding-top: 16px;
+}
+
+.hero-details .stat {
+    min-width: 0;
+    padding-right: 15px;
+}
+
+.stat span {
+    color: #a7a8b0;
+    font-size: 12px;
+}
+
+.stat strong {
+    font-size: 20px;
+    letter-spacing: -.5px;
+}
+
+.image-caption {
+    position: absolute;
+    right: 15px;
+    bottom: 91px;
+    font-size: 10px;
+    color: #c8c8d0;
+    text-shadow: 0 1px 5px #000;
+    font-weight: 650;
+    letter-spacing: 1px;
+}
+
+.btn {
+    background: var(--accent);
+    border-radius: 6px;
+    box-shadow: 0 3px 12px #ed39451c;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.btn.secondary {
+    background: #25272d;
+    border: 1px solid #3c3e45;
+    color: #e5e5ea;
+    box-shadow: none;
+}
+
+.btn.ghost {
+    color: #ff8089;
+    box-shadow: none;
+}
+
+.btn:hover {
+    filter: brightness(1.13);
+}
+
+.assistant-preview {
+    background: radial-gradient(ellipse at top right,#38212680,transparent 60%),#15161b;
+    position: relative;
+}
+
+.assistant-preview:before {
+    content: "";
+    position: absolute;
+    top: 23px;
+    right: 23px;
+    width: 42px;
+    height: 26px;
+    background: repeating-linear-gradient(120deg,transparent 0 7px,#f0445030 7px 8px,transparent 8px 13px);
+}
+
+.spark {
+    background: #392229;
+    border: 1px solid #633039;
+    color: #ff737f;
+    border-radius: 8px;
+}
+
+.assistant-kicker {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    font-weight: 800;
+    color: #b9afb4;
+    margin-top: 17px;
+}
+
+.assistant-kicker span {
+    color: var(--accent);
+}
+
+.assistant-preview h2 {
+    font-size: 30px;
+    letter-spacing: -1.1px;
+    line-height: 1.08;
+    margin: 8px 0 10px;
+}
+
+.assistant-preview p {
+    color: #b0b1ba;
+    line-height: 1.45;
+    font-size: 14px;
+}
+
+.question {
+    background: #1b1d22;
+    border-color: #33343b;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #e0e0e7;
+}
+
+.question span {
+    color: #fa6f79;
+}
+
+.question:hover {
+    border-color: #e14955;
+}
+
+.quick {
+    gap: 12px;
+    margin: 17px 0;
+}
+
+.quick-card {
+    border-radius: 8px;
+    background: linear-gradient(135deg,#1b1d22,#14161a);
+    padding: 16px;
+}
+
+.quick-card:hover {
+    border-color: #95525a;
+}
+
+.quick-card .tile {
+    background: #2b2329;
+    color: #ff858e;
+    border-radius: 6px;
+}
+
+.quick-card small {
+    font-size: 13px;
+}
+
+.quick-card b {
+    font-size: 15px;
+}
+
+.section-head h2,.section-head h3 {
+    font-size: 19px;
+    letter-spacing: -.55px;
+}
+
+.row-icon {
+    background: #24272d;
+    color: #d0d5df;
+    border-radius: 6px;
+}
+
+.row .price {
+    white-space: nowrap;
+}
+
+.row-info {
+    overflow-wrap: anywhere;
+}
+
+.muted {
+    color: #a9abb4;
+    font-size: 14px;
+}
+
+.maint {
+    background: #1c1e23;
+    border-color: #303239;
+    border-radius: 6px;
+}
+
+.bar {
+    background: #31333a;
+}
+
+.note {
+    background: #1f2229;
+    border-color: #343742;
+    color: #c6c7cf;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.field,select,textarea {
+    background: #111216;
+    border: 1px solid #383a42;
+    border-radius: 6px;
+}
+
+label {
+    color: #d1d1d8;
+}
+
+.dialog {
+    background: #181a1f;
+    border-color: #41434c;
+    border-radius: 10px;
+}
+
+.dialog::backdrop {
+    background: #050508c9;
+    backdrop-filter: blur(4px);
+}
+
+.form-actions {
+    flex-wrap: wrap;
+}
+
+.chip {
+    background: #202228;
+    color: #c1c3cd;
+    border-radius: 5px;
+}
+
+.chip.on {
+    color: #ffd7da;
+    background: #42272d;
+    border-color: #a04a53;
+}
+
+.article {
+    border-radius: 8px;
+}
+
+.article:hover {
+    border-color: #9c4c56;
+}
+
+.article .read {
+    color: #ff8089;
+}
+
+.bubble {
+    background: #20232a;
+    border-color: #363946;
+    color: #eeeef2;
+}
+
+.bubble.user {
+    background: #542a31;
+    border-color: #8e404a;
+}
+
+.bubble small {
+    color: #b6b9c3;
+}
+
+.pagefoot {
+    color: #858892;
+}
+
+/* Удаление записи: кнопка, состояние наведения и подтверждение. */
+.delete-record {
+    flex: none;
+    color: #b7a3a6;
+    border: 1px solid #46373b;
+    background: #242025;
+    padding: 8px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    min-height: 37px;
+    min-width: 37px;
+}
+
+.delete-record:hover {
+    color: #ff8992;
+    background: #49282e;
+    border-color: #a34a55;
+}
+
+.delete-record .icon {
+    width: 17px;
+    height: 17px;
+}
+
+.danger {
+    background: #d82e3b;
+}
+
+.delete-emblem {
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: #ff7882;
+    background: #41262c;
+    border: 1px solid #71333b;
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+/* Сетка параметров автомобиля. */
+.garage-card .grid2 {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+}
+
+.garage-card .maint {
+    min-height: 84px;
+    display: grid;
+    align-content: center;
+    gap: 6px;
+    overflow-wrap: anywhere;
+}
+
+.garage-card .maint b {
+    font-size: 17px;
+}
+
+/* Анимации появления экрана и фотографии. */
+.view:not([hidden]) {
+    animation: view-in .38s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.shell {
+    animation: shell-in .55s ease-out both;
+}
+
+@keyframes car-reveal {
+    from {
+        transform: scale(1.055);
+        filter: brightness(.5);
+    }
+
+    to {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+@keyframes view-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes shell-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media(max-width:1150px) {
+    .shell {
+        grid-template-columns: 206px minmax(0,1fr);
+    }
+
+    aside {
+        padding: 28px 13px;
+    }
+
+    .main {
+        padding: 25px 22px;
+    }
+
+    .hero-layout {
+        grid-template-columns: minmax(0,1.65fr) minmax(250px,1fr);
+    }
+
+    .hero h2 {
+        font-size: 43px;
+    }
+
+    .hero-info {
+        max-width: 75%;
+    }
+
+    .hero-picture {
+        background-position: 63% center;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .hero-details {
+        left: 22px;
+        right: 22px;
+    }
+
+    .quick-card {
+        padding: 12px;
+    }
+
+    .quick-card small {
+        font-size: 12px;
+    }
+}
+
+@media(max-width:900px) {
+    .shell {
+        display: block;
+    }
+
+    aside {
+        height: auto;
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        padding: 10px 15px;
+        gap: 9px;
+        border-bottom: 1px solid var(--line);
+        border-right: 0;
+    }
+
+    aside .nav-label,aside .bottom {
+        display: none;
+    }
+
+    .brand-icon {
+        height: 30px;
+        width: 30px;
+    }
+
+    .brand-icon i {
+        height: 15px;
+        width: 4px;
+    }
+
+    .brand strong {
+        font-size: 17px;
+    }
+
+    .brand small {
+        display: block;
+        font-size: 9px;
+    }
+
+    .nav {
+        display: flex;
+        overflow: auto;
+        gap: 5px;
+    }
+
+    .nav button {
+        font-size: 13px;
+        padding: 9px;
+        white-space: nowrap;
+        width: auto;
+        min-height: 40px;
+    }
+
+    .nav button.active {
+        box-shadow: inset 0 -2px #f04450;
+    }
+
+    .nav .icon {
+        height: 17px;
+        width: 17px;
+    }
+
+    .main {
+        padding: 20px 15px;
+    }
+
+    .hero-layout,.layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+
+    .hero h2 {
+        font-size: 52px;
+    }
+
+    .hero-picture {
+        background-position: right center;
+    }
+
+    .assistant-preview h2 br {
+        display: none;
+    }
+
+    .assistant-preview h2 {
+        font-size: 25px;
+    }
+
+    .quick {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .top h1 {
+        font-size: 27px;
+    }
+}
+
+@media(max-width:530px) {
+    .hero {
+        min-height: 385px;
+        padding: 20px;
+    }
+
+    .hero-info {
+        max-width: 100%;
+    }
+
+    .hero h2 {
+        font-size: 42px;
+        max-width: 100%;
+    }
+
+    .hero-slogan {
+        margin-top: 12px;
+    }
+
+    .hero-picture {
+        background-size: auto 78%;
+        background-position: 70% 65%;
+    }
+
+    .hero:before {
+        background: linear-gradient(180deg,#0d0e10ed 0%,#0d0e10a0 33%,#0d0e1020 61%,#0d0e10ed 85%),linear-gradient(90deg,#0d0e10a0,transparent 75%);
+    }
+
+    .hero-details {
+        left: 20px;
+        right: 20px;
+        bottom: 18px;
+    }
+
+    .stat strong {
+        font-size: 16px;
+    }
+
+    .image-caption {
+        bottom: 83px;
+        font-size: 9px;
+    }
+
+    .quick {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .pad {
+        padding: 17px;
+    }
+
+    .garage-card .grid2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .garage-card .maint b {
+        font-size: 15px;
+    }
+
+    .garage-card .maint {
+        padding: 10px;
+    }
+
+    .row .price {
+        font-size: 13px;
+    }
+
+    .row .muted {
+        font-size: 12px;
+    }
+
+    .delete-record {
+        min-width: 32px;
+        min-height: 34px;
+        padding: 6px;
+    }
+
+    .nav .icon {
+        display: none;
+    }
+
+    .nav button {
+        font-size: 13px;
+    }
+
+    .top .eyebrow {
+        font-size: 10px;
+    }
+
+    .top h1 {
+        font-size: 25px;
+    }
+
+    .dialog {
+        padding: 18px;
+    }
+
+    .profile>div:not(.avatar) {
+        display: none;
+    }
+}
+
+@media(max-width:530px) {
+    .nav {
+        display: grid;
+        grid-template-columns: repeat(5,minmax(0,1fr));
+        gap: 3px;
+        overflow: visible;
+    }
+
+    .nav button {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+        padding: 7px 2px;
+        font-size: 11.5px;
+        line-height: 1.15;
+        white-space: normal;
+        min-height: 51px;
+    }
+
+    .nav .icon {
+        display: block;
+        width: 17px;
+        height: 17px;
+    }
+
+    .hero-info .sub {
+        overflow-wrap: anywhere;
+    }
+
+    .hero-details .stat {
+        padding-right: 7px;
+    }
+
+    .hero-details .stat strong {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Отключаем анимации, если пользователь выбрал это в настройках устройства. */
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none!important;
+        transition: none!important;
+        scroll-behavior: auto!important;
+    }
+}
+
+/* 16. Дополнительные свойства отдельных элементов и динамических напоминаний. */
+#total {
+    font-size: 34px;
+    letter-spacing: -1px;
+    margin: 8px 0;
+}
+
+#search {
+    max-width: 340px;
+}
+
+.knowledge-note {
+    margin-bottom: 17px;
+}
+
+#articleTitle {
+    margin-top: 12px;
+}
+
+#articleBody {
+    color: #c3d0e4;
+    white-space: pre-line;
+}
+
+.reminder-oil {
+    color: var(--orange);
+}
+
+.reminder-brakes {
+    color: var(--green);
+}
+
+/* 17. ИСТОРИЯ ТО: редактирование и фотографии чеков. */
+.record-actions {
+    display: flex;
+    gap: 6px;
+    flex: none;
+    align-items: center;
+}
+
+.edit-record {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 37px;
+    min-width: 37px;
+    padding: 8px;
+    border-radius: 6px;
+    color: #e5e5ea;
+    border: 1px solid #3c3e45;
+    background: #25272d;
+}
+
+.edit-record:hover {
+    border-color: #ff6570;
+    color: #ff9ca3;
+}
+
+.edit-record .icon, .receipt-badge .icon {
+    width: 17px;
+    height: 17px;
+}
+
+.receipt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+    padding: 5px 9px;
+    border: 1px solid #4d4147;
+    background: #272126;
+    color: #ffacb3;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.receipt-upload {
+    padding: 13px;
+    border: 1px solid var(--line);
+    background: #15161a;
+    border-radius: 8px;
+}
+
+.receipt-heading {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.upload-zone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px dashed #6e4b54;
+    border-radius: 7px;
+    background: #242025;
+    cursor: pointer;
+}
+
+.upload-zone:hover, .upload-zone:focus-within {
+    border-color: var(--accent);
+}
+
+.upload-zone input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.upload-zone b, .upload-zone small {
+    display: block;
+}
+
+.upload-zone small {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.upload-mark {
+    color: #ff858e;
+    font-size: 24px;
+    flex: none;
+}
+
+.receipt-draft {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.receipt-draft:empty {
+    display: none;
+}
+
+.receipt-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #1f2126;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px;
+}
+
+.receipt-item img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #0c0d0f;
+}
+
+.receipt-filename {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.receipt-help {
+    margin: 10px 0 0;
+    font-size: 12px;
+}
+
+.receipt-error {
+    color: #ff9da5;
+    margin: 8px 0 0;
+    font-size: 13px;
+}
+
+.receipt-dialog {
+    width: min(760px, calc(100vw - 28px));
+}
+
+.receipt-dialog .section-head h2 {
+    margin: 0;
+}
+
+.receipt-gallery {
+    display: grid;
+    gap: 14px;
+}
+
+.receipt-gallery figure {
+    margin: 0;
+    padding: 10px;
+    background: #101114;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+}
+
+.receipt-gallery img {
+    display: block;
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.receipt-gallery figcaption {
+    margin-top: 9px;
+    overflow-wrap: anywhere;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+button:disabled, input:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+}
+
+@media (max-width: 530px) {
+    #fullHistory .row {
+        flex-wrap: wrap;
+    }
+    #fullHistory .record-actions {
+        margin-left: auto;
+    }
+    .edit-record {
+        min-height: 34px;
+        min-width: 32px;
+        padding: 6px;
+    }
+    .receipt-upload {
+        padding: 10px;
+    }
+}

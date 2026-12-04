@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ru">
+    <!-- Подключение CSS, настройка названия и метаданных страницы. -->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>BMW Assistant — Владей характером</title>
+        <meta name="description" content="Интерактивный прототип цифрового помощника владельца BMW.">
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body>
+        <div class="shell">
+            <!-- БОКОВОЕ МЕНЮ. Пункты навигации создаёт JavaScript. -->
+            <aside>
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+                    <div>
+                        <strong>BMW<span class="brand-accent">.</span> Assistant</strong>
+                        <small>THE DRIVER’S CLUB</small>
+                    </div>
+                </div>
+                <div>
+                    <p class="nav-label">УПРАВЛЕНИЕ</p>
+                    <nav class="nav" id="nav"></nav>
+                </div>
+                <div class="bottom">
+                    <div class="club-line"><span class="club-mark">///</span> DRIVER CULTURE</div>
+                    <p class="club-quote">Не для всех.<br>Для тех, кто понимает.</p>
+                    <span class="tag">CONCEPT · 02</span>
+                    <p>Независимый проект. Неофициальное приложение BMW.</p>
+                </div>
+            </aside>
+            <!-- ГЛАВНАЯ ОБЛАСТЬ. Внутри расположены пять отдельных экранов. -->
+            <main class="main">
+                <!-- Шапка текущего экрана и демо-профиль. -->
+                <header class="top">
+                    <div>
+                        <div class="eyebrow">DRIVER’S CLUB <span class="slash">/</span> ЛИЧНЫЙ КАБИНЕТ</div>
+                        <h1 id="title">Обзор автомобиля</h1>
+                    </div>
+                    <div class="profile">
+                        <div class="avatar">И</div>
+                        <div>
+                            <b>Ильсур</b>
+                            <small>Driver · Демо</small>
+                        </div>
+                    </div>
+                </header>
+                <!-- ЭКРАН 1. Обзор автомобиля, быстрые действия и последние записи ТО. -->
+                <section class="view" id="dashboard">
+                    <div class="layout hero-layout">
+                        <div class="card hero">
+                            <div class="hero-info">
+                                <span class="hero-kicker"><span></span> ТВОЙ ГАРАЖ</span>
+                                <h2 id="heroModel"></h2>
+                                <div class="sub" id="heroDesc"></div>
+                                <div class="hero-slogan">Владей характером.</div>
+                                <button class="btn secondary hero-button" data-action="navigate" data-view="garage">Мой автомобиль</button>
+                            </div>
+                            <div class="hero-picture" aria-hidden="true"></div>
+                            <span class="image-caption">КОНЦЕПТ · ИЛЛЮСТРАЦИЯ</span>
+                            <div class="hero-details">
+                                <div class="stat">
+                                    <span>Пробег</span>
+                                    <strong id="heroMileage"></strong>
+                                </div>
+                                <div class="stat">
+                                    <span>Двигатель</span>
+                                    <strong id="heroEngine"></strong>
+                                </div>
+                                <div class="stat">
+                                    <span>Год</span>
+                                    <strong id="heroYear"></strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card pad assistant-preview">
+                            <div class="spark">
+                                <svg class="icon" viewbox="0 0 24 24">
+                                    <path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Z"></path>
+                                    <path d="m20 2 0 4m-2-2h4"></path>
+                                </svg>
+                            </div>
+                            <div class="assistant-kicker">INTELLIGENCE <span> / </span> 01</div>
+                            <h2>Знай свою<br>машину.</h2>
+                            <p>Твой BMW-эксперт. Задай вопрос о машине, обслуживании или истории ТО.</p>
+                            <div class="suggestions">
+                                <button class="question" data-action="ask" data-question="Когда мне менять масло?"><span>✦</span> Когда мне менять масло?</button>
+                                <button class="question" data-action="ask" data-question="Что уже делали с моей машиной?"><span>✦</span> Что уже делали с машиной?</button>
+                                <button class="btn" data-action="navigate" data-view="assistant">Открыть консультанта</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Быстрые действия формируются в app.js. -->
+                    <div class="quick" id="quick"></div>
+                    <div class="layout">
+                        <div class="card pad">
+                            <div class="section-head">
+                                <h2>Последнее обслуживание</h2>
+                                <button class="btn ghost" data-action="navigate" data-view="history">Вся история</button>
+                            </div>
+                            <!-- Сюда JavaScript выводит три последние записи. -->
+                            <div class="list" id="recent"></div>
+                        </div>
+                        <div class="card pad">
+                            <div class="section-head">
+                                <h2>Напоминания</h2>
+                                <span class="tag">ДЕМО</span>
+                            </div>
+                            <!-- Сюда выводятся расчётные напоминания. -->
+                            <div id="reminders" class="maintenance"></div>
+                            <p class="muted">Интервалы заданы для демонстрации, не являются регламентом BMW.</p>
+                        </div>
+                    </div>
+                </section>
+                <!-- ЭКРАН 2. Гараж и параметры автомобиля. hidden скрывает неактивные экраны. -->
+                <section class="view" id="garage" hidden>
+                    <div class="card pad garage-card">
+                        <div class="toolbar">
+                            <h2>Мой гараж</h2>
+                            <button class="btn" data-action="edit-car">Редактировать</button>
+                        </div>
+                        <div id="carDetails"></div>
+                    </div>
+                </section>
+                <!-- ЭКРАН 3. История ТО, редактирование, чеки, удаление записей и сумма расходов. -->
+                <section class="view" id="history" hidden>
+                    <div class="toolbar">
+                        <h2>История обслуживания</h2>
+                        <button class="btn" data-action="add-record">＋ Добавить запись</button>
+                    </div>
+                    <div class="layout">
+                        <div class="card pad">
+                            <div class="section-head">
+                                <h3>Журнал работ</h3>
+                                <span id="historyCount"></span>
+                            </div>
+                            <div id="fullHistory"></div>
+                        </div>
+                        <div class="card pad">
+                            <div class="eyebrow">РАСХОДЫ НА АВТОМОБИЛЬ</div>
+                            <h2 id="total"></h2>
+                            <p class="muted">Сумма всех записей в журнале</p>
+                            <div class="note">История и фотографии чеков сохраняются в этом браузере. Консультант использует записи в демонстрационных ответах.</div>
+                        </div>
+                    </div>
+                </section>
+                <!-- ЭКРАН 4. Поиск, фильтрация и чтение демонстрационных статей. -->
+                <section class="view" id="knowledge" hidden>
+                    <div class="toolbar">
+                        <h2>База знаний</h2>
+                        <input class="field" id="search" placeholder="Поиск по темам…" aria-label="Поиск по базе знаний">
+                    </div>
+                    <div class="note knowledge-note">Демонстрационные материалы. Проверенная техническая документация и ссылки на официальные источники будут подключены в полноценном MVP.</div>
+                    <div class="filters" id="filters"></div>
+                    <div class="articles" id="articles"></div>
+                </section>
+                <!-- ЭКРАН 5. Консультант — пока сценарные ответы без подключения ИИ. -->
+                <section class="view" id="assistant" hidden>
+                    <div class="card chat">
+                        <div class="chat-head">
+                            <div class="spark">✦</div>
+                            <div>
+                                <h3>BMW Assistant</h3>
+                                <div class="muted">Демо-режим · ответы по сценариям, не подключённый ИИ</div>
+                            </div>
+                        </div>
+                        <div class="messages" id="messages" aria-live="polite"></div>
+                        <div class="chat-suggestions">
+                            <button class="chip" data-action="send" data-question="Когда менять масло?">Замена масла</button>
+                            <button class="chip" data-action="send" data-question="Какая история ТО?">История ТО</button>
+                            <button class="chip" data-action="send" data-question="Что такое OBD?">Диагностика</button>
+                        </div>
+                        <form class="chat-form" id="chatForm">
+                            <input id="query" class="field" aria-label="Ваш вопрос" placeholder="Напиши вопрос о своём BMW…" required>
+                            <button class="btn" type="submit">Отправить</button>
+                        </form>
+                    </div>
+                    <p class="muted">Не заменяет профессиональную диагностику. При серьёзной неисправности обращайся в сервис.</p>
+                </section>
+                <!-- Подвал и подпись прототипа. -->
+                <div class="pagefoot">BMW Assistant / DRIVER CULTURE · Учебный прототип · Данные демонстрационные</div>
+            </main>
+        </div>
+        <!-- МОДАЛЬНОЕ ОКНО. Добавление и редактирование записи ТО; name связывает поле с JavaScript. -->
+        <dialog class="dialog" id="recordDialog">
+            <h2 id="recordTitle">Новая запись обслуживания</h2>
+            <form id="recordForm">
+                <label>Выполненная работа<input name="work" required class="field" placeholder="Например, замена масла"></label>
+                <div class="grid2">
+                    <label>Дата<input type="date" name="date" required class="field"></label>
+                    <label>Пробег, км<input type="number" name="mileage" min="0" max="2000000" required class="field"></label>
+                </div>
+                <label>Стоимость, ₽<input type="number" min="0" max="100000000" name="cost" class="field" required></label>
+                <label>Комментарий<textarea name="note" rows="2" placeholder="Запчасти, сервис, чек…"></textarea></label>
+                <!-- Файлы не входят в FormData: фотографии сохраняются отдельно в IndexedDB. -->
+                <div class="receipt-upload">
+                    <div class="receipt-heading">
+                        <b>Фото чеков и заказ-нарядов</b>
+                        <span id="receiptCounter" class="muted">0 / 8</span>
+                    </div>
+                    <label class="upload-zone">
+                        <span class="upload-mark" aria-hidden="true">＋</span>
+                        <span><b>Прикрепить изображения</b><small>JPG, PNG, WebP, GIF, AVIF · до 10 МБ каждое</small></span>
+                        <input id="receiptInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple aria-label="Прикрепить изображения чеков">
+                    </label>
+                    <div id="receiptDraft" class="receipt-draft"></div>
+                    <p class="receipt-error" id="recordError" role="alert" hidden></p>
+                    <p class="muted receipt-help">Чеки остаются в этом браузере. Изменения вступят в силу после сохранения.</p>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn secondary" data-action="close-dialog" data-dialog="recordDialog">Отмена</button>
+                    <button type="submit" class="btn" id="recordSave">Сохранить</button>
+                </div>
+            </form>
+        </dialog>
+        <!-- МОДАЛЬНОЕ ОКНО. Редактирование параметров машины. -->
+        <dialog class="dialog" id="carDialog">
+            <h2>Данные автомобиля</h2>
+            <form id="carForm">
+                <label>Модель<input class="field" name="model" required></label>
+                <div class="grid2">
+                    <label>Код кузова / поколение<input class="field" name="body" required></label>
+                    <label>Год выпуска<input class="field" type="number" min="1950" max="2027" name="year" required></label>
+                </div>
+                <div class="grid2">
+                    <label>Двигатель<input class="field" name="engine" required></label>
+                    <label>Пробег, км<input class="field" type="number" min="0" max="2000000" name="mileage" required></label>
+                </div>
+                <div class="grid2">
+                    <label>Тип кузова<select name="bodyType" class="field"><option value="">Не указан</option><option>Седан</option><option>Купе</option><option>Универсал</option><option>Хэтчбек</option><option>Кабриолет</option><option>Кроссовер</option><option>Лифтбек</option><option>Другое</option></select></label>
+                    <label>Коробка передач<select name="transmission" class="field"><option value="">Не указана</option><option>Автоматическая (АКПП)</option><option>Механическая (МКПП)</option><option>Роботизированная (DCT)</option><option>Другая</option></select></label>
+                </div>
+                <div class="grid2">
+                    <label>Цвет<input class="field" name="color" placeholder="Например, Black Sapphire"></label>
+                    <label>Комплектация<input class="field" name="trim" placeholder="Например, M Sport"></label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn secondary" data-action="close-dialog" data-dialog="carDialog">Отмена</button>
+                    <button class="btn" type="submit">Сохранить</button>
+                </div>
+            </form>
+        </dialog>
+        <!-- МОДАЛЬНОЕ ОКНО. Текст выбранной статьи. -->
+        <dialog class="dialog" id="articleDialog">
+            <span class="tag">ДЕМО-МАТЕРИАЛ</span>
+            <h2 id="articleTitle"></h2>
+            <div id="articleBody"></div>
+            <div class="form-actions">
+                <button class="btn" data-action="close-dialog" data-dialog="articleDialog">Закрыть</button>
+            </div>
+        </dialog>
+        <!-- МОДАЛЬНОЕ ОКНО. Подтверждение удаления записи ТО. -->
+        <dialog class="dialog" id="deleteDialog">
+            <div class="delete-emblem">!</div>
+            <h2>Удалить запись?</h2>
+            <p id="deleteSummary" class="muted"></p>
+            <p>Запись и прикреплённые к ней фото будут удалены, а расходы и напоминания пересчитаются. Пробег автомобиля не изменится.</p>
+            <div class="form-actions">
+                <button type="button" class="btn secondary" data-action="close-dialog" data-dialog="deleteDialog">Отмена</button>
+                <button type="button" class="btn danger" id="confirmDelete">Удалить запись</button>
+            </div>
+        </dialog>
+        <!-- Галерея фотографий выбранной записи ТО. -->
+        <dialog class="dialog receipt-dialog" id="receiptDialog">
+            <div class="section-head">
+                <h2 id="receiptTitle">Фото чеков</h2>
+                <button type="button" class="btn secondary" data-action="close-dialog" data-dialog="receiptDialog">Закрыть</button>
+            </div>
+            <div id="receiptGallery" class="receipt-gallery"></div>
+        </dialog>
+        <!-- Временное уведомление об успешном действии. -->
+        <div class="toast" id="toast" hidden role="status"></div>
+        <!-- JavaScript: сначала данные, затем хранилище, затем логика. defer ждёт готовности HTML. -->
+        <script src="js/data.js" defer></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/receipts.js" defer></script>
+        <script src="js/app.js" defer></script>
+    </body>
+</html>
